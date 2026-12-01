@@ -1,0 +1,46 @@
+export const APP_ROUTES = {
+  HOME: '/',
+  RESTAURANTS: '/restaurants',
+  RESTAURANT_DETAILS: '/restaurants/:slug',
+  ABOUT: '/about',
+
+  LOGIN: '/login',
+  REGISTER: '/register',
+  FORGOT_PASSWORD: '/forgot-password',
+  RESET_PASSWORD: '/reset-password',
+
+  UNAUTHORIZED: '/unauthorized',
+  NOT_FOUND: '*',
+
+  CUSTOMER_DASHBOARD: '/customer/dashboard',
+  CUSTOMER_CART: '/customer/cart',
+  CUSTOMER_CHECKOUT: '/customer/checkout',
+  CUSTOMER_ORDERS: '/customer/orders',
+  CUSTOMER_ORDER_DETAILS: '/customer/orders/:orderId',
+  CUSTOMER_PROFILE: '/customer/profile',
+  CUSTOMER_ADDRESSES: '/customer/addresses',
+  CUSTOMER_REVIEWS: '/customer/reviews',
+
+  RESTAURANT_DASHBOARD: '/restaurant/dashboard',
+  RESTAURANT_MENU: '/restaurant/menu',
+  RESTAURANT_CATEGORIES: '/restaurant/categories',
+  RESTAURANT_ORDERS: '/restaurant/orders',
+  RESTAURANT_ORDER_DETAILS: '/restaurant/orders/:orderId',
+  RESTAURANT_SALES: '/restaurant/sales',
+  RESTAURANT_PROFILE: '/restaurant/profile',
+
+  RIDER_DASHBOARD: '/rider/dashboard',
+  RIDER_DELIVERIES: '/rider/deliveries',
+  RIDER_DELIVERY_DETAILS: '/rider/deliveries/:deliveryId',
+  RIDER_HISTORY: '/rider/history',
+  RIDER_PROFILE: '/rider/profile',
+
+  ADMIN_DASHBOARD: '/admin/dashboard',
+  ADMIN_USERS: '/admin/users',
+  ADMIN_RESTAURANTS: '/admin/restaurants',
+  ADMIN_RIDERS: '/admin/riders',
+  ADMIN_ORDERS: '/admin/orders',
+  ADMIN_CATEGORIES: '/admin/categories',
+  ADMIN_REPORTS: '/admin/reports',
+  ADMIN_SETTINGS: '/admin/settings',
+} as const;

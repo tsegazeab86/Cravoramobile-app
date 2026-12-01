@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+.env.*.local
+!.env.example
+*.log
+uploads/restaurants/*
+!uploads/restaurants/.gitkeep
+uploads/food/*
+!uploads/food/.gitkeep
+uploads/profiles/*
+!uploads/profiles/.gitkeep
