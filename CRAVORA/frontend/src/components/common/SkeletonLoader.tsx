@@ -19,11 +19,11 @@ export function SkeletonLoader({
         {items.map((_, index) => (
           <div
             key={index}
-            className="flex h-12 items-center justify-between gap-4 rounded-lg border border-gray-200 bg-white px-4"
+            className="flex h-12 items-center justify-between gap-4 rounded-lg border border-gray-200 bg-white px-4 shadow-2xs dark:border-white/10 dark:bg-[#171E2B]"
           >
-            <div className="h-3.5 w-1/4 animate-pulse rounded bg-gray-200" />
-            <div className="h-3.5 w-1/3 animate-pulse rounded bg-gray-200" />
-            <div className="h-3.5 w-20 animate-pulse rounded bg-gray-200" />
+            <div className="h-3.5 w-1/4 rounded savora-shimmer" />
+            <div className="h-3.5 w-1/3 rounded savora-shimmer" />
+            <div className="h-3.5 w-20 rounded savora-shimmer" />
           </div>
         ))}
       </div>
@@ -36,7 +36,7 @@ export function SkeletonLoader({
         {items.map((_, index) => (
           <div
             key={index}
-            className="h-4 w-full animate-pulse rounded bg-gray-200 last:w-2/3"
+            className="h-4 w-full rounded savora-shimmer last:w-2/3"
           />
         ))}
       </div>
@@ -51,13 +51,13 @@ export function SkeletonLoader({
       {items.map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-xl border border-gray-200 bg-white"
+          className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xs dark:border-white/10 dark:bg-[#171E2B]"
         >
-          <div className="aspect-[4/3] w-full animate-pulse bg-gray-200" />
+          <div className="aspect-[4/3] w-full savora-shimmer" />
           <div className="space-y-3 p-5">
-            <div className="h-4 w-2/3 animate-pulse rounded bg-gray-200" />
-            <div className="h-3.5 w-1/2 animate-pulse rounded bg-gray-200" />
-            <div className="h-3.5 w-1/3 animate-pulse rounded bg-gray-200" />
+            <div className="h-4 w-2/3 rounded savora-shimmer" />
+            <div className="h-3.5 w-1/2 rounded savora-shimmer" />
+            <div className="h-3.5 w-1/3 rounded savora-shimmer" />
           </div>
         </div>
       ))}

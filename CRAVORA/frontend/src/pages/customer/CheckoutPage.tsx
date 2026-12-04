@@ -79,6 +79,10 @@ export function CheckoutPage() {
         },
         paymentMethod: values.paymentMethod as PaymentMethod,
         customerNote: values.customerNote || undefined,
+        items: cart.items.map((item) => ({
+          menuItemId: item.menuItemId,
+          quantity: item.quantity,
+        })),
       });
       clearCart();
       navigate(`/customer/orders/${res.data.id}`);
@@ -118,8 +122,8 @@ export function CheckoutPage() {
               <FormErrorBanner message={submitError} />
 
               {/* Saved Address Selection */}
-              <section className="rounded-xl border border-gray-200 bg-white p-6">
-                <h2 className="text-base font-semibold text-[#111827]">
+              <section className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-white/10 dark:bg-[#171E2B]">
+                <h2 className="text-base font-semibold text-[#111827] dark:text-[#F9FAFB]">
                   1. Delivery address
                 </h2>
                 {addressesQuery.data && addressesQuery.data.length > 0 && (
@@ -132,12 +136,14 @@ export function CheckoutPage() {
                         className={cn(
                           'rounded-lg border p-3.5 text-left text-sm transition-colors cursor-pointer',
                           selectedAddressId === addr.id
-                            ? 'border-[#F97316] bg-orange-50/40'
-                            : 'border-gray-200 hover:border-gray-300'
+                            ? 'border-[#F97316] bg-orange-50/40 dark:bg-[#F97316]/15'
+                            : 'border-gray-200 hover:border-gray-300 dark:border-white/15 dark:hover:border-white/30'
                         )}
                       >
-                        <p className="font-semibold text-[#111827]">{addr.label}</p>
-                        <p className="mt-1 text-xs text-[#6B7280]">
+                        <p className="font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                          {addr.label}
+                        </p>
+                        <p className="mt-1 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
                           {addr.street}, {addr.city}
                         </p>
                       </button>
@@ -188,8 +194,8 @@ export function CheckoutPage() {
               </section>
 
               {/* Payment Method */}
-              <section className="rounded-xl border border-gray-200 bg-white p-6">
-                <h2 className="text-base font-semibold text-[#111827]">
+              <section className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-white/10 dark:bg-[#171E2B]">
+                <h2 className="text-base font-semibold text-[#111827] dark:text-[#F9FAFB]">
                   2. Payment method
                 </h2>
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -197,8 +203,8 @@ export function CheckoutPage() {
                     className={cn(
                       'flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors',
                       paymentMethod === 'CASH_ON_DELIVERY'
-                        ? 'border-[#F97316] bg-orange-50/40'
-                        : 'border-gray-200 hover:border-gray-300'
+                        ? 'border-[#F97316] bg-orange-50/40 dark:bg-[#F97316]/15'
+                        : 'border-gray-200 hover:border-gray-300 dark:border-white/15 dark:hover:border-white/30'
                     )}
                   >
                     <input
@@ -208,11 +214,11 @@ export function CheckoutPage() {
                       {...register('paymentMethod')}
                     />
                     <div>
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827]">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] dark:text-[#F9FAFB]">
                         <Banknote className="h-4 w-4 text-[#16A34A]" />
                         Cash on Delivery
                       </span>
-                      <p className="mt-1 text-xs text-[#6B7280]">
+                      <p className="mt-1 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
                         Pay the courier in cash when your order arrives.
                       </p>
                     </div>
@@ -222,8 +228,8 @@ export function CheckoutPage() {
                     className={cn(
                       'flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors',
                       paymentMethod === 'ONLINE'
-                        ? 'border-[#F97316] bg-orange-50/40'
-                        : 'border-gray-200 hover:border-gray-300'
+                        ? 'border-[#F97316] bg-orange-50/40 dark:bg-[#F97316]/15'
+                        : 'border-gray-200 hover:border-gray-300 dark:border-white/15 dark:hover:border-white/30'
                     )}
                   >
                     <input
@@ -233,11 +239,11 @@ export function CheckoutPage() {
                       {...register('paymentMethod')}
                     />
                     <div>
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827]">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] dark:text-[#F9FAFB]">
                         <CreditCard className="h-4 w-4 text-[#F97316]" />
                         Online Payment
                       </span>
-                      <p className="mt-1 text-xs text-[#6B7280]">
+                      <p className="mt-1 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
                         Processed securely once payment gateway integration is active.
                       </p>
                     </div>
@@ -248,43 +254,45 @@ export function CheckoutPage() {
 
             {/* Order Summary */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-24 rounded-xl border border-gray-200 bg-white p-6">
-                <h2 className="text-lg font-semibold text-[#111827]">Order summary</h2>
+              <div className="sticky top-24 rounded-2xl border border-gray-200 bg-white p-6 dark:border-white/10 dark:bg-[#171E2B]">
+                <h2 className="text-lg font-semibold text-[#111827] dark:text-[#F9FAFB]">
+                  Order summary
+                </h2>
                 {cart.restaurantName && (
-                  <p className="mt-1 text-xs text-[#6B7280]">From {cart.restaurantName}</p>
+                  <p className="mt-1 text-xs text-[#D6A756]">From {cart.restaurantName}</p>
                 )}
 
-                <ul className="mt-4 divide-y divide-gray-100">
+                <ul className="mt-4 divide-y divide-gray-100 dark:divide-white/10">
                   {cart.items.map((item) => (
                     <li
                       key={item.menuItemId}
                       className="flex justify-between gap-2 py-2.5 text-sm"
                     >
-                      <span className="text-[#111827]">
+                      <span className="text-[#111827] dark:text-[#F9FAFB]">
                         <span className="font-semibold tabular-nums">{item.quantity}×</span>{' '}
                         {item.menuItem.name}
                       </span>
-                      <span className="font-medium text-[#111827] tabular-nums">
+                      <span className="font-medium text-[#111827] dark:text-[#F9FAFB] tabular-nums">
                         {formatCurrency(item.unitPrice * item.quantity)}
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <dl className="mt-4 space-y-2.5 border-t border-gray-200 pt-4 text-sm">
+                <dl className="mt-4 space-y-2.5 border-t border-gray-200 pt-4 text-sm dark:border-white/10">
                   <div className="flex justify-between">
-                    <dt className="text-[#6B7280]">Subtotal</dt>
+                    <dt className="text-[#6B7280] dark:text-[#9CA3AF]">Subtotal</dt>
                     <dd className="tabular-nums">{formatCurrency(subtotal)}</dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#6B7280]">Delivery fee</dt>
+                    <dt className="text-[#6B7280] dark:text-[#9CA3AF]">Delivery fee</dt>
                     <dd className="tabular-nums">
                       {cart.deliveryFee === 0 ? 'Free' : formatCurrency(cart.deliveryFee)}
                     </dd>
                   </div>
-                  <div className="flex justify-between border-t border-gray-200 pt-3 text-base font-bold text-[#111827]">
+                  <div className="flex justify-between border-t border-gray-200 pt-3 text-base font-bold text-[#111827] dark:border-white/10 dark:text-[#F9FAFB]">
                     <dt>Total</dt>
-                    <dd className="tabular-nums">{formatCurrency(total)}</dd>
+                    <dd className="text-[#F97316] tabular-nums">{formatCurrency(total)}</dd>
                   </div>
                 </dl>
 

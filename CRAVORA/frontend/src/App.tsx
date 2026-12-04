@@ -1,15 +1,26 @@
 import { BrowserRouter } from 'react-router-dom';
-import { AuthProvider, CartProvider } from '@/contexts';
+import { CartDrawer } from '@/components/common';
+import {
+  AuthProvider,
+  CartProvider,
+  LanguageProvider,
+  ThemeProvider,
+} from '@/contexts';
 import { AppRouter } from '@/routes';
 
 export function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <CartProvider>
-          <AppRouter />
-        </CartProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            <CartProvider>
+              <AppRouter />
+              <CartDrawer />
+            </CartProvider>
+          </AuthProvider>
+        </LanguageProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

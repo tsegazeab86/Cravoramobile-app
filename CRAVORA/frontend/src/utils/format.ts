@@ -1,10 +1,21 @@
-export function formatCurrency(amount: number, currency = 'USD'): string {
+export function formatCurrency(amount: number, currency = 'ETB'): string {
+  const safeAmount = Number.isFinite(amount) ? amount : 0;
+
+  if (currency === 'ETB') {
+    const hasFraction = Math.abs(safeAmount % 1) > 0.001;
+    const formatted = new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: hasFraction ? 2 : 0,
+      maximumFractionDigits: 2,
+    }).format(safeAmount);
+    return `${formatted} ETB`;
+  }
+
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  }).format(amount);
+  }).format(safeAmount);
 }
 
 export function formatDateTime(value: string | Date): string {

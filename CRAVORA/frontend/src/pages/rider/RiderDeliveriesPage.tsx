@@ -188,7 +188,7 @@ export function RiderDeliveriesPage() {
           error={deliveriesQuery.error}
           onRetry={() => void deliveriesQuery.refetch()}
           emptyTitle="No assigned deliveries"
-          emptyDescription="New delivery assignments will appear here when dispatched by CRAVORA."
+          emptyDescription="New delivery assignments will appear here when dispatched by SAVORA."
         />
 
         {deliveriesQuery.data?.meta && (

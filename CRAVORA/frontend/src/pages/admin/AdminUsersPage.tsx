@@ -137,7 +137,7 @@ export function AdminUsersPage() {
     >
       <PageHeader
         title="Users Management"
-        description="Search accounts across all CRAVORA roles and manage account activation."
+        description="Search accounts across all SAVORA roles and manage account activation."
         actions={
           <div className="w-48">
             <Select

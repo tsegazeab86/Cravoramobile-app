@@ -11,8 +11,8 @@ const menuItemSchema = z.object({
   name: z.string().trim().min(2, 'Dish name must be at least 2 characters.'),
   categoryId: z.string().min(1, 'Please select a food category.'),
   description: z.string().trim().optional(),
-  price: z.coerce.number().positive('Price must be greater than zero.'),
-  preparationTime: z.coerce
+  price: z.number().positive('Price must be greater than zero.'),
+  preparationTime: z
     .number()
     .int('Preparation time must be a whole number.')
     .min(1, 'Minimum preparation time is 1 minute.'),
@@ -133,7 +133,7 @@ export function MenuItemFormModal({
             min="0.01"
             required
             error={errors.price?.message}
-            {...register('price')}
+            {...register('price', { valueAsNumber: true })}
           />
           <Input
             label="Preparation time (minutes)"
@@ -142,7 +142,7 @@ export function MenuItemFormModal({
             min="1"
             required
             error={errors.preparationTime?.message}
-            {...register('preparationTime')}
+            {...register('preparationTime', { valueAsNumber: true })}
           />
         </div>
 

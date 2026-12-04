@@ -46,9 +46,11 @@ export function LoginPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight text-[#111827]">Sign in</h1>
-      <p className="mt-1.5 text-sm text-[#6B7280]">
-        Enter your CRAVORA credentials to access your account.
+      <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
+        Sign in
+      </h1>
+      <p className="mt-1.5 text-sm text-[#6B7280] dark:text-[#9CA3AF]">
+        Enter your QuickBite credentials to access your account.
       </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
@@ -87,8 +89,8 @@ export function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-[#6B7280]">
-        New to CRAVORA?{' '}
+      <p className="mt-6 text-center text-sm text-[#6B7280] dark:text-[#9CA3AF]">
+        New to QuickBite?{' '}
         <Link
           to={APP_ROUTES.REGISTER}
           className="font-semibold text-[#F97316] hover:text-[#EA580C]"

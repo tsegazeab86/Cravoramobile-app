@@ -42,7 +42,7 @@ export function AdminSettingsPage() {
           />
           <Input
             label="Platform Name"
-            value="CRAVORA"
+            value="SAVORA"
             disabled
             helperText="Brand identity configured for the storefront and all role portals."
           />

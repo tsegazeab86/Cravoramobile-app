@@ -11,11 +11,16 @@ export interface StatusBadgeProps {
 }
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: 'bg-gray-100 text-[#111827] border-gray-200',
-  success: 'bg-green-50 text-[#16A34A] border-green-200',
-  warning: 'bg-amber-50 text-amber-700 border-amber-200',
-  danger: 'bg-red-50 text-[#DC2626] border-red-200',
-  accent: 'bg-orange-50 text-[#EA580C] border-orange-200',
+  neutral:
+    'bg-gray-100 text-[#111827] border-gray-200 dark:bg-white/10 dark:text-[#F9FAFB] dark:border-white/15',
+  success:
+    'bg-green-50 text-[#16A34A] border-green-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30',
+  warning:
+    'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
+  danger:
+    'bg-red-50 text-[#DC2626] border-red-200 dark:bg-red-500/15 dark:text-red-400 dark:border-red-500/30',
+  accent:
+    'bg-orange-50 text-[#EA580C] border-orange-200 dark:bg-[#F97316]/15 dark:text-[#F97316] dark:border-[#F97316]/30',
 };
 
 export function StatusBadge({

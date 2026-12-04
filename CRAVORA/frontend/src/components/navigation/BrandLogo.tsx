@@ -19,7 +19,7 @@ export function BrandLogo({
     <Link
       to={to}
       className={cn(
-        'inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316]',
+        'group inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316]',
         className
       )}
     >
@@ -27,29 +27,41 @@ export function BrandLogo({
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 64 64"
         fill="none"
-        className="h-8 w-8 shrink-0"
+        className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-105"
         aria-hidden="true"
       >
         <rect
           width="64"
           height="64"
           rx="16"
-          fill={inverted ? '#FFFFFF' : '#111827'}
+          className={
+            inverted
+              ? 'fill-white'
+              : 'fill-[#111827] dark:fill-[#171E2B] dark:stroke-white/15'
+          }
         />
         <path
-          d="M32 16C23.163 16 16 23.163 16 32C16 40.837 23.163 48 32 48C37.658 48 42.629 45.063 45.479 40.625L39.61 36.854C37.98 39.354 35.182 41 32 41C27.029 41 23 36.971 23 32C23 27.029 27.029 23 32 23C35.182 23 37.98 24.646 39.61 27.146L45.479 23.375C42.629 18.937 37.658 16 32 16Z"
-          fill="#F97316"
+          d="M32 14C22.06 14 14 21.84 14 31.5C14 37.3 16.91 42.44 21.42 45.64L24.5 50H39.5L42.58 45.64C47.09 42.44 50 37.3 50 31.5C50 21.84 41.94 14 32 14Z"
+          stroke="#F97316"
+          strokeWidth="4.5"
+          strokeLinejoin="round"
         />
-        <circle cx="44" cy="32" r="4" fill={inverted ? '#111827' : '#FFFFFF'} />
+        <path
+          d="M23 32H41"
+          stroke="#D6A756"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        <circle cx="32" cy="24" r="3.5" fill="#F97316" />
       </svg>
       {!compact && (
         <span
           className={cn(
             'font-[var(--font-display)] text-lg font-extrabold tracking-tight',
-            inverted ? 'text-white' : 'text-[#111827]'
+            inverted ? 'text-white' : 'text-[#111827] dark:text-[#F9FAFB]'
           )}
         >
-          CRAVORA
+          Quick<span className="text-[#F97316]">Bite</span>
         </span>
       )}
     </Link>

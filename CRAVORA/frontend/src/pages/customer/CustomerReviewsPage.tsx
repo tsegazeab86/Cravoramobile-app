@@ -22,7 +22,11 @@ import { formatShortDate } from '@/utils';
 
 const reviewSchema = z.object({
   orderId: z.string().trim().min(1, 'Order ID is required.'),
-  rating: z.coerce.number().int().min(1, 'Rating must be 1 to 5.').max(5, 'Rating must be 1 to 5.'),
+  rating: z
+    .number()
+    .int()
+    .min(1, 'Rating must be 1 to 5.')
+    .max(5, 'Rating must be 1 to 5.'),
   comment: z.string().trim().optional(),
 });
 
@@ -153,7 +157,7 @@ export function CustomerReviewsPage() {
               { label: '2 — Fair', value: '2' },
               { label: '1 — Poor', value: '1' },
             ]}
-            {...register('rating')}
+            {...register('rating', { setValueAs: (value) => Number(value) })}
           />
           <Textarea
             label="Comment"

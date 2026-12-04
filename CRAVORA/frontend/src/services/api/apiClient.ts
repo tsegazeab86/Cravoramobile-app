@@ -1,13 +1,13 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { ApiErrorPayload } from '@/types';
 
-const DEFAULT_API_BASE_URL = 'http://localhost:5000/api';
+const DEFAULT_API_BASE_URL = '/api';
 
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL?.trim() || DEFAULT_API_BASE_URL;
 
-const ACCESS_TOKEN_KEY = 'cravora_access_token';
-const REFRESH_TOKEN_KEY = 'cravora_refresh_token';
+const ACCESS_TOKEN_KEY = 'savora_access_token';
+const REFRESH_TOKEN_KEY = 'savora_refresh_token';
 
 export const tokenStorage = {
   getAccessToken: (): string | null => localStorage.getItem(ACCESS_TOKEN_KEY),
@@ -56,11 +56,11 @@ export function normalizeApiError(error: unknown): ApiErrorPayload {
       errors?: Record<string, string[]>;
     }>;
 
-    if (!axiosError.response) {
+    if (!axiosError.response || axiosError.response.status === 502 || axiosError.response.status === 504) {
       return {
         success: false,
         message:
-          'Backend API is not connected yet or is unreachable. Start the verified CRAVORA backend server to load live data.',
+          'Backend API is not connected yet or is unreachable. Start the SAVORA backend server with DATABASE_URL configured to load live data.',
         isIntegrationPending: true,
       };
     }

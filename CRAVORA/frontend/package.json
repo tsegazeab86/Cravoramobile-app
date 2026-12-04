@@ -1,11 +1,11 @@
 {
-  "name": "@cravora/frontend",
+  "name": "@savora/frontend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "CRAVORA React + TypeScript + Vite Frontend Application",
+  "description": "SAVORA React + TypeScript + Vite Frontend Application",
   "scripts": {
-    "dev": "vite --port 5173 --host 0.0.0.0",
+    "dev": "vite --port 3000 --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "preview": "vite preview --port 4173 --host 0.0.0.0",
     "typecheck": "tsc --noEmit",

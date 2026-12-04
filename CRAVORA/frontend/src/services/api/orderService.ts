@@ -16,6 +16,10 @@ export interface CreateOrderPayload {
   };
   paymentMethod: PaymentMethod;
   customerNote?: string;
+  items?: Array<{
+    menuItemId: string;
+    quantity: number;
+  }>;
 }
 
 export interface ListOrdersParams {

@@ -70,10 +70,10 @@ export function RegisterPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+      <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F9FAFB]">
         Create customer account
       </h1>
-      <p className="mt-1.5 text-sm text-[#6B7280]">
+      <p className="mt-1.5 text-sm text-[#6B7280] dark:text-[#9CA3AF]">
         Register to save delivery addresses, place orders, and track deliveries.
       </p>
 
@@ -104,7 +104,7 @@ export function RegisterPage() {
           label="Phone number"
           type="tel"
           autoComplete="tel"
-          placeholder="+1 555 010 2030"
+          placeholder="+251 91 234 5678"
           error={errors.phone?.message}
           {...register('phone')}
         />
@@ -132,7 +132,7 @@ export function RegisterPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-[#6B7280]">
+      <p className="mt-6 text-center text-sm text-[#6B7280] dark:text-[#9CA3AF]">
         Already have an account?{' '}
         <Link
           to={APP_ROUTES.LOGIN}

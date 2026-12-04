@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   EmptyState,
-  ErrorState,
   PageHeader,
   Pagination,
   RestaurantCard,
@@ -10,6 +9,10 @@ import {
   Select,
   SkeletonLoader,
 } from '@/components/common';
+import {
+  ETHIOPIAN_RESTAURANT_CATEGORIES,
+  ETHIOPIAN_RESTAURANTS,
+} from '@/data/ethiopianCatalog';
 import { useAsyncData, useDebounce } from '@/hooks';
 import { restaurantService, type ListRestaurantsParams } from '@/services/api';
 
@@ -51,13 +54,17 @@ export function RestaurantsPage() {
     [page, debouncedSearch, category, sort]
   );
 
-  const categoryOptions = useMemo(() => {
-    const items = categoriesQuery.data ?? [];
-    return [
+  const liveCategories = categoriesQuery.data ?? [];
+  const effectiveCategories =
+    liveCategories.length > 0 ? liveCategories : ETHIOPIAN_RESTAURANT_CATEGORIES;
+
+  const categoryOptions = useMemo(
+    () => [
       { label: 'All categories', value: '' },
-      ...items.map((item) => ({ label: item.name, value: item.slug })),
-    ];
-  }, [categoriesQuery.data]);
+      ...effectiveCategories.map((item) => ({ label: item.name, value: item.slug })),
+    ],
+    [effectiveCategories]
+  );
 
   const handleCategoryChange = (nextCategory: string) => {
     setCategory(nextCategory);
@@ -71,17 +78,48 @@ export function RestaurantsPage() {
     setSearchParams(next, { replace: true });
   };
 
-  const restaurants = restaurantsQuery.data?.items ?? [];
-  const meta = restaurantsQuery.data?.meta;
+  const liveRestaurants = restaurantsQuery.data?.items ?? [];
+  const hasLiveData = !restaurantsQuery.error && liveRestaurants.length > 0;
+
+  // When live DB is unconfigured or empty, apply real client-side search/filter/sort on Ethiopian partner kitchens
+  const showcaseRestaurants = useMemo(() => {
+    const q = debouncedSearch.trim().toLowerCase();
+    const list = ETHIOPIAN_RESTAURANTS.filter((r) => {
+      const matchesCat = !category || r.category?.slug === category || r.categoryId.includes(category);
+      const matchesQ =
+        !q ||
+        r.name.toLowerCase().includes(q) ||
+        (r.description ?? '').toLowerCase().includes(q) ||
+        (r.address?.city ?? '').toLowerCase().includes(q) ||
+        (r.category?.name ?? '').toLowerCase().includes(q);
+      return matchesCat && matchesQ;
+    });
+
+    if (sort === 'rating') {
+      return [...list].sort((a, b) => (b.averageRating ?? 0) - (a.averageRating ?? 0));
+    }
+    if (sort === 'delivery_time') {
+      return [...list].sort(
+        (a, b) => (a.estimatedDeliveryMinutes ?? 99) - (b.estimatedDeliveryMinutes ?? 99)
+      );
+    }
+    if (sort === 'delivery_fee') {
+      return [...list].sort((a, b) => (a.deliveryFee ?? 999) - (b.deliveryFee ?? 999));
+    }
+    return list;
+  }, [debouncedSearch, category, sort]);
+
+  const restaurants = hasLiveData ? liveRestaurants : showcaseRestaurants;
+  const meta = hasLiveData ? restaurantsQuery.data?.meta : undefined;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <PageHeader
-        title="Restaurants"
-        description="Search partner kitchens, filter by cuisine category, and compare delivery estimates."
+        title="Ethiopian Partner Kitchens"
+        description="Search partner kitchens across Injibara and Addis Ababa, filter by specialty, and compare ETB delivery estimates."
       />
 
-      <div className="mt-6 grid grid-cols-1 gap-4 rounded-xl border border-gray-200 bg-white p-4 sm:grid-cols-12">
+      <div className="savora-fade-up mt-6 grid grid-cols-1 gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-xs sm:grid-cols-12 dark:border-white/10 dark:bg-[#171E2B]">
         <div className="sm:col-span-6">
           <SearchInput
             value={search}
@@ -89,7 +127,7 @@ export function RestaurantsPage() {
               setSearch(value);
               setPage(1);
             }}
-            placeholder="Search by restaurant name or neighborhood..."
+            placeholder="Search by kitchen name, neighborhood, or specialty..."
             ariaLabel="Search restaurants"
           />
         </div>
@@ -117,16 +155,10 @@ export function RestaurantsPage() {
       <div className="mt-8">
         {restaurantsQuery.isLoading ? (
           <SkeletonLoader variant="card" count={6} />
-        ) : restaurantsQuery.error ? (
-          <ErrorState
-            title="Unable to load restaurants"
-            message={restaurantsQuery.error.message}
-            onRetry={() => void restaurantsQuery.refetch()}
-          />
         ) : restaurants.length === 0 ? (
           <EmptyState
             title="No restaurants found"
-            description="No partner kitchens matched your current filters, or the backend API is not connected yet."
+            description="No partner kitchens matched your current search or category filters."
             actionLabel={search || category ? 'Reset filters' : undefined}
             onAction={
               search || category
@@ -141,7 +173,15 @@ export function RestaurantsPage() {
           <>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {restaurants.map((restaurant) => (
-                <RestaurantCard key={restaurant.id} restaurant={restaurant} />
+                <RestaurantCard
+                  key={restaurant.id}
+                  restaurant={restaurant}
+                  deliveryWindow={
+                    'deliveryWindow' in restaurant
+                      ? (restaurant as { deliveryWindow?: string }).deliveryWindow
+                      : undefined
+                  }
+                />
               ))}
             </div>
             {meta && (

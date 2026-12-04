@@ -16,14 +16,16 @@ export function ErrorState({
 }: ErrorStateProps) {
   return (
     <div
-      className="flex flex-col items-center justify-center rounded-xl border border-red-200 bg-white px-6 py-10 text-center"
+      className="savora-fade-up flex flex-col items-center justify-center rounded-xl border border-red-200/80 bg-gradient-to-b from-white to-red-50/25 px-6 py-10 text-center shadow-xs transition-shadow duration-200 hover:shadow-sm dark:border-red-500/25 dark:from-[#171E2B] dark:to-red-950/20"
       role="alert"
     >
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-[#DC2626]">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-[#DC2626] ring-4 ring-red-50/70 dark:bg-red-500/15 dark:text-red-400 dark:ring-red-500/10">
         <AlertCircle className="h-5 w-5" aria-hidden="true" />
       </div>
-      <h3 className="mt-3.5 text-base font-semibold text-[#111827]">{title}</h3>
-      <p className="mt-1.5 max-w-lg text-sm text-[#6B7280]">{message}</p>
+      <h3 className="mt-3.5 text-base font-semibold text-[#111827] dark:text-[#F9FAFB]">
+        {title}
+      </h3>
+      <p className="mt-1.5 max-w-lg text-sm text-[#6B7280] dark:text-[#9CA3AF]">{message}</p>
       {onRetry && (
         <div className="mt-5">
           <Button

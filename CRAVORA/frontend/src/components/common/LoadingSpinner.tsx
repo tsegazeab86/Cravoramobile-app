@@ -7,9 +7,9 @@ export interface LoadingSpinnerProps {
 }
 
 const SPINNER_SIZES = {
-  sm: 'h-4 w-4 border-2',
-  md: 'h-6 w-6 border-2',
-  lg: 'h-9 w-9 border-[3px]',
+  sm: 'h-4 w-4',
+  md: 'h-6 w-6',
+  lg: 'h-9 w-9',
 };
 
 export function LoadingSpinner({
@@ -22,7 +22,7 @@ export function LoadingSpinner({
       role="status"
       aria-label={label}
       className={cn(
-        'inline-block animate-spin rounded-full border-current border-t-transparent text-[#F97316]',
+        'savora-dual-ring text-[#F97316]',
         SPINNER_SIZES[size],
         className
       )}

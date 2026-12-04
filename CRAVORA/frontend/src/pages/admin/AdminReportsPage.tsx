@@ -87,7 +87,7 @@ export function AdminReportsPage() {
     >
       <PageHeader
         title="Platform Reports & Revenue"
-        description="Operational totals aggregated strictly from live CRAVORA backend responses."
+        description="Operational totals aggregated strictly from live SAVORA backend responses."
       />
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

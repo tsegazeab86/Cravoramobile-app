@@ -64,7 +64,7 @@ export function ResetPasswordPage() {
         Reset password
       </h1>
       <p className="mt-1.5 text-sm text-[#6B7280]">
-        Choose a strong new password for your CRAVORA account.
+        Choose a strong new password for your SAVORA account.
       </p>
 
       {resetDone ? (

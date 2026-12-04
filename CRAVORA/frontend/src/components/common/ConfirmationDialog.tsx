@@ -45,7 +45,9 @@ export function ConfirmationDialog({
         </>
       }
     >
-      <p className="text-sm leading-relaxed text-[#6B7280]">{description}</p>
+      <p className="text-sm leading-relaxed text-[#6B7280] dark:text-[#9CA3AF]">
+        {description}
+      </p>
     </Modal>
   );
 }

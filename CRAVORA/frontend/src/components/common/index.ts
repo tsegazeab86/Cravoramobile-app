@@ -1,4 +1,5 @@
 export * from './Button';
+export * from './CartDrawer';
 export * from './ConfirmationDialog';
 export * from './DashboardStatCard';
 export * from './DataTable';

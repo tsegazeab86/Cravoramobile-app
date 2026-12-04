@@ -143,7 +143,7 @@ export function AdminCategoriesPage() {
     >
       <PageHeader
         title="Platform Categories"
-        description="Manage global culinary categories used across CRAVORA storefronts."
+        description="Manage global culinary categories used across SAVORA storefronts."
         actions={
           <Button
             variant="primary"

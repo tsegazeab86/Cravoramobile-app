@@ -64,17 +64,17 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-white/10 dark:bg-[#171E2B]">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
-          <thead className="bg-gray-50">
+        <table className="min-w-full divide-y divide-gray-200 text-left text-sm dark:divide-white/10">
+          <thead className="bg-gray-50 dark:bg-[#0D1117]/70">
             <tr>
               {columns.map((col) => (
                 <th
                   key={col.key}
                   scope="col"
                   className={cn(
-                    'px-4 py-3 text-xs font-semibold text-[#6B7280] whitespace-nowrap',
+                    'px-4 py-3 text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF] whitespace-nowrap',
                     col.align === 'right' && 'text-right',
                     col.className
                   )}
@@ -84,17 +84,17 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 bg-white">
+          <tbody className="divide-y divide-gray-100 bg-white dark:divide-white/10 dark:bg-[#171E2B]">
             {data.map((row) => (
               <tr
                 key={rowKey(row)}
-                className="transition-colors duration-100 hover:bg-gray-50/70"
+                className="transition-colors duration-100 hover:bg-gray-50/70 dark:hover:bg-white/5"
               >
                 {columns.map((col) => (
                   <td
                     key={col.key}
                     className={cn(
-                      'px-4 py-3.5 text-[#111827] align-middle',
+                      'px-4 py-3.5 text-[#111827] dark:text-[#F9FAFB] align-middle',
                       col.align === 'right' && 'text-right tabular-nums',
                       col.className
                     )}

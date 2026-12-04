@@ -9,7 +9,9 @@ import {
 import { ConfirmationDialog } from '@/components/common';
 import type { Cart, CartItem, MenuItem, Restaurant } from '@/types';
 
-const CART_STORAGE_KEY = 'cravora_active_cart';
+const CART_STORAGE_KEY = 'quickbite_active_cart';
+const LEGACY_CART_STORAGE_KEY = 'savora_active_cart';
+const FAVORITES_STORAGE_KEY = 'quickbite_favorites';
 
 const EMPTY_CART: Cart = {
   id: null,
@@ -31,10 +33,18 @@ export interface CartContextValue {
   itemCount: number;
   subtotal: number;
   total: number;
+  isDrawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
+  toggleDrawer: () => void;
+  favorites: string[];
+  toggleFavorite: (itemId: string) => void;
+  isFavorite: (itemId: string) => boolean;
   addItem: (
     restaurant: Pick<Restaurant, 'id' | 'name' | 'slug' | 'deliveryFee'>,
     menuItem: MenuItem,
-    quantity?: number
+    quantity?: number,
+    options?: { openCartDrawer?: boolean }
   ) => void;
   updateQuantity: (menuItemId: string, quantity: number) => void;
   removeItem: (menuItemId: string) => void;
@@ -45,7 +55,9 @@ export const CartContext = createContext<CartContextValue | undefined>(undefined
 
 function loadInitialCart(): Cart {
   try {
-    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const raw =
+      localStorage.getItem(CART_STORAGE_KEY) ??
+      localStorage.getItem(LEGACY_CART_STORAGE_KEY);
     if (!raw) return EMPTY_CART;
     const parsed = JSON.parse(raw) as Cart;
     if (!parsed || !Array.isArray(parsed.items)) return EMPTY_CART;
@@ -55,8 +67,23 @@ function loadInitialCart(): Cart {
   }
 }
 
+function loadInitialFavorites(): string[] {
+  try {
+    const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === 'string')
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<Cart>(loadInitialCart);
+  const [favorites, setFavorites] = useState<string[]>(loadInitialFavorites);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [pendingSwitch, setPendingSwitch] = useState<PendingCartSwitch | null>(null);
 
   useEffect(() => {
@@ -66,6 +93,29 @@ export function CartProvider({ children }: { children: ReactNode }) {
       // Ignore storage quota issues
     }
   }, [cart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
+    } catch {
+      // Ignore storage quota issues
+    }
+  }, [favorites]);
+
+  const openDrawer = useCallback(() => setIsDrawerOpen(true), []);
+  const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
+  const toggleDrawer = useCallback(() => setIsDrawerOpen((prev) => !prev), []);
+
+  const toggleFavorite = useCallback((itemId: string) => {
+    setFavorites((prev) =>
+      prev.includes(itemId) ? prev.filter((id) => id !== itemId) : [...prev, itemId]
+    );
+  }, []);
+
+  const isFavorite = useCallback(
+    (itemId: string) => favorites.includes(itemId),
+    [favorites]
+  );
 
   const applyAddItem = useCallback(
     (
@@ -123,7 +173,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     (
       restaurant: Pick<Restaurant, 'id' | 'name' | 'slug' | 'deliveryFee'>,
       menuItem: MenuItem,
-      quantity = 1
+      quantity = 1,
+      options?: { openCartDrawer?: boolean }
     ) => {
       if (
         cart.restaurantId &&
@@ -135,6 +186,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
 
       applyAddItem(restaurant, menuItem, quantity, false);
+      if (options?.openCartDrawer !== false) {
+        setIsDrawerOpen(true);
+      }
     },
     [cart.restaurantId, cart.items.length, applyAddItem]
   );
@@ -187,12 +241,35 @@ export function CartProvider({ children }: { children: ReactNode }) {
       itemCount,
       subtotal,
       total,
+      isDrawerOpen,
+      openDrawer,
+      closeDrawer,
+      toggleDrawer,
+      favorites,
+      toggleFavorite,
+      isFavorite,
       addItem,
       updateQuantity,
       removeItem,
       clearCart,
     }),
-    [cart, itemCount, subtotal, total, addItem, updateQuantity, removeItem, clearCart]
+    [
+      cart,
+      itemCount,
+      subtotal,
+      total,
+      isDrawerOpen,
+      openDrawer,
+      closeDrawer,
+      toggleDrawer,
+      favorites,
+      toggleFavorite,
+      isFavorite,
+      addItem,
+      updateQuantity,
+      removeItem,
+      clearCart,
+    ]
   );
 
   return (
@@ -203,7 +280,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         title="Start a new cart?"
         description={
           pendingSwitch
-            ? `Your cart currently contains items from ${cart.restaurantName ?? 'another restaurant'}. Switching to ${pendingSwitch.restaurant.name} will clear your existing cart items.`
+            ? `Your cart currently contains items from ${cart.restaurantName ?? 'another kitchen'}. Switching to ${pendingSwitch.restaurant.name} will replace your current items.`
             : ''
         }
         confirmLabel="Replace cart"
@@ -218,6 +295,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
               pendingSwitch.quantity,
               true
             );
+            setIsDrawerOpen(true);
           }
           setPendingSwitch(null);
         }}

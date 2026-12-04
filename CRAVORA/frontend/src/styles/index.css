@@ -1,26 +1,58 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-brand-primary: #F97316;
   --color-brand-primary-hover: #EA580C;
-  --color-brand-navy: #111827;
-  --color-brand-bg: #F9FAFB;
+  --color-brand-gold: #D6A756;
+  --color-brand-navy: #0D1117;
+  --color-brand-surface: #171E2B;
+  --color-brand-cream: #FFF7ED;
+  --color-brand-bg: #FFF7ED;
   --color-brand-white: #FFFFFF;
-  --color-brand-muted: #6B7280;
+  --color-brand-muted: #9CA3AF;
   --color-brand-success: #16A34A;
   --color-brand-danger: #DC2626;
   --color-brand-border: #E5E7EB;
 
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Ethiopic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Ethiopic", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@property --qb-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --qb-bg: #FFF7ED;
+  --qb-surface: #FFFFFF;
+  --qb-text: #111827;
+  --qb-muted: #6B7280;
+  --qb-border: rgba(17, 24, 39, 0.09);
+  --shadow-card-rest: 0 2px 8px -2px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-card-hover: 0 20px 36px -14px rgba(17, 24, 39, 0.16), 0 8px 18px -8px rgba(249, 115, 22, 0.22);
+}
+
+.dark {
+  --qb-bg: #0D1117;
+  --qb-surface: #171E2B;
+  --qb-text: #F9FAFB;
+  --qb-muted: #9CA3AF;
+  --qb-border: rgba(255, 255, 255, 0.09);
+  --shadow-card-rest: 0 2px 10px -2px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 22px 40px -14px rgba(0, 0, 0, 0.65), 0 8px 20px -8px rgba(249, 115, 22, 0.28);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: var(--color-brand-navy);
-    background-color: var(--color-brand-bg);
+    color: var(--qb-text);
+    background-color: var(--qb-bg);
     scroll-behavior: smooth;
   }
 
@@ -43,9 +75,839 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ==========================================================================
+   CSSFX Keyframe Definitions (GPU-Composited Transforms & Opacity)
+   ========================================================================== */
+
+@keyframes savoraFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes savoraScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes savoraBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes savoraShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes savoraGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes savoraDualSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes savoraDualSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes savoraBounceDot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+@keyframes savoraOrbFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -14px, 0) scale(1.06);
+  }
+}
+
+@keyframes qbFloatGentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes savoraAuroraShift {
+  0%,
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes qbConicRotate {
+  to {
+    --qb-angle: 360deg;
+  }
+}
+
+@keyframes qbNeonPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45), 0 8px 20px -8px rgba(249, 115, 22, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(249, 115, 22, 0), 0 12px 26px -6px rgba(214, 167, 86, 0.45);
+  }
+}
+
+@keyframes savoraStripePan {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 32px 0;
+  }
+}
+
+@keyframes savoraDividerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes qbHeartPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.28);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   Scroll Reveal & Stagger Utilities
+   ========================================================================== */
+
+.savora-fade-up {
+  animation: savoraFadeUp 460ms var(--ease-out-expo) both;
+}
+
+.savora-scale-in {
+  animation: savoraScaleIn 200ms var(--ease-out-expo) both;
+}
+
+.savora-backdrop-in {
+  animation: savoraBackdropIn 180ms ease-out both;
+}
+
+.qb-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 500ms var(--ease-out-expo),
+    transform 500ms var(--ease-out-expo);
+}
+
+.qb-reveal.qb-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.savora-stagger-1 {
+  animation-delay: 60ms;
+  transition-delay: 60ms;
+}
+
+.savora-stagger-2 {
+  animation-delay: 120ms;
+  transition-delay: 120ms;
+}
+
+.savora-stagger-3 {
+  animation-delay: 180ms;
+  transition-delay: 180ms;
+}
+
+.savora-stagger-4 {
+  animation-delay: 240ms;
+  transition-delay: 240ms;
+}
+
+.qb-float-card {
+  animation: qbFloatGentle 5.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   #01 Gradient Slide + #02 Neon Glow Pulse + #06 Shine Sweep + #97 Arrow Slide
+   ========================================================================== */
+
+.savora-btn-tactile {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 160ms var(--ease-out-expo),
+    background-color 180ms ease-out,
+    background-position 320ms var(--ease-out-expo),
+    border-color 180ms ease-out,
+    box-shadow 180ms var(--ease-out-expo);
+}
+
+.savora-btn-tactile:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+.savora-btn-tactile:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.savora-btn-gradient-slide {
+  background-image: linear-gradient(120deg, #f97316 0%, #ea580c 50%, #d6a756 100%);
+  background-size: 210% 100%;
+  background-position: 0% 50%;
+}
+
+.savora-btn-gradient-slide:hover:not(:disabled) {
+  background-position: 100% 50%;
+}
+
+.qb-btn-neon-pulse {
+  animation: qbNeonPulse 2.8s ease-in-out infinite;
+}
+
+.savora-btn-shine::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -75%;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: transform 520ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.savora-btn-shine:hover:not(:disabled)::before {
+  transform: translateX(360%) skewX(-20deg);
+}
+
+.savora-btn-arrow-icon {
+  transition: transform 180ms var(--ease-out-expo);
+}
+
+.savora-btn-tactile:hover:not(:disabled) .savora-btn-arrow-icon {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   #08 Dual Ring Spinner + #09 Bouncing Dots + #35/#36 Shimmer
+   ========================================================================== */
+
+.savora-dual-ring {
+  position: relative;
+  display: inline-block;
+}
+
+.savora-dual-ring::before,
+.savora-dual-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border-style: solid;
+}
+
+.savora-dual-ring::before {
+  border-width: 2.5px;
+  border-color: currentColor transparent currentColor transparent;
+  animation: savoraDualSpin 0.9s linear infinite;
+}
+
+.savora-dual-ring::after {
+  inset: 22%;
+  border-width: 2px;
+  border-color: transparent rgba(214, 167, 86, 0.6) transparent rgba(214, 167, 86, 0.6);
+  animation: savoraDualSpinReverse 0.7s linear infinite;
+}
+
+.savora-bouncing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.savora-bouncing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: savoraBounceDot 1.1s ease-in-out infinite;
+}
+
+.savora-bouncing-dots span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.savora-bouncing-dots span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.savora-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #e5e7eb;
+}
+
+.dark .savora-shimmer {
+  background-color: #1f2937;
+}
+
+.savora-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: savoraShimmer 1.4s ease-in-out infinite;
+}
+
+.dark .savora-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+}
+
+.savora-progress-striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.22) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.22) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 32px 32px;
+  animation: savoraStripePan 1s linear infinite;
+}
+
+/* ==========================================================================
+   #14 Glassmorphism + #15 Spotlight + #17 Conic Border + #47 3D Tilt + #65 Shine
+   ========================================================================== */
+
+.savora-glass {
+  background: rgba(255, 247, 237, 0.88);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.dark .savora-glass {
+  background: rgba(13, 17, 23, 0.84);
+}
+
+.qb-glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+.dark .qb-glass-card {
+  background: rgba(23, 30, 43, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.savora-card-hover {
+  position: relative;
+  box-shadow: var(--shadow-card-rest);
+  transition:
+    transform 200ms var(--ease-out-expo),
+    box-shadow 200ms var(--ease-out-expo),
+    border-color 200ms ease-out;
+}
+
+.savora-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(249, 115, 22, 0.45);
+}
+
+.qb-tilt-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 220ms var(--ease-out-expo),
+    box-shadow 220ms var(--ease-out-expo),
+    border-color 200ms ease-out;
+}
+
+.qb-tilt-card:hover {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(249, 115, 22, 0.48);
+}
+
+.savora-card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.savora-card-shine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  z-index: 10;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: transform 640ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.savora-card-shine:hover::before {
+  transform: translateX(420%) skewX(-18deg);
+}
+
+.savora-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.savora-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(249, 115, 22, 0.14),
+    transparent 72%
+  );
+  transition: opacity 220ms ease-out;
+}
+
+.savora-spotlight:hover::after {
+  opacity: 1;
+}
+
+.qb-conic-border {
+  position: relative;
+  padding: 2px;
+  border-radius: 1.15rem;
+  background: conic-gradient(
+    from var(--qb-angle),
+    rgba(249, 115, 22, 0.85),
+    rgba(214, 167, 86, 0.75),
+    rgba(249, 115, 22, 0.18),
+    rgba(214, 167, 86, 0.85),
+    rgba(249, 115, 22, 0.85)
+  );
+  animation: qbConicRotate 7s linear infinite;
+}
+
+.qb-glow-border {
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.qb-glow-border:hover {
+  border-color: rgba(249, 115, 22, 0.55);
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.2), 0 14px 32px -12px rgba(249, 115, 22, 0.24);
+}
+
+/* ==========================================================================
+   #18 Animated Gradient Text + #27 Sliding Underline + #33 Heart + #38 Tooltip
+   ========================================================================== */
+
+.savora-gradient-text {
+  background-image: linear-gradient(120deg, #f97316 0%, #d6a756 42%, #ea580c 75%, #f97316 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: savoraGradientFlow 6s ease infinite;
+}
+
+.savora-marker-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.savora-marker-highlight::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 2px;
+  height: 34%;
+  z-index: -1;
+  border-radius: 4px;
+  background-color: rgba(249, 115, 22, 0.24);
+  transition: background-color 220ms ease;
+}
+
+.savora-nav-link {
+  position: relative;
+}
+
+.savora-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #f97316, #d6a756);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.savora-nav-link:hover::after,
+.savora-nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.savora-image-zoom {
+  transition:
+    transform 460ms var(--ease-out-expo),
+    filter 300ms ease-out;
+}
+
+.group:hover .savora-image-zoom {
+  transform: scale(1.055);
+}
+
+.savora-zoom-caption {
+  transform: translateY(10px);
+  opacity: 0;
+  transition:
+    transform 240ms var(--ease-out-expo),
+    opacity 200ms ease-out;
+}
+
+.group:hover .savora-zoom-caption {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.savora-icon-bounce {
+  transition:
+    transform 280ms var(--ease-spring),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.group:hover .savora-icon-bounce {
+  transform: translateY(-2px) scale(1.08);
+}
+
+.qb-heart-active {
+  animation: qbHeartPop 360ms var(--ease-spring);
+}
+
+.savora-input-wrap {
+  position: relative;
+}
+
+.savora-input-wrap::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #f97316, #d6a756);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 200ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.savora-input-wrap:focus-within::after {
+  transform: scaleX(1);
+}
+
+.savora-tooltip {
+  position: relative;
+}
+
+.savora-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: #171e2b;
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+  transition:
+    opacity 160ms ease-out,
+    transform 180ms var(--ease-out-expo);
+  z-index: 50;
+}
+
+.savora-tooltip:hover::after,
+.savora-tooltip:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   #50 Pure CSS Accordion + #72 Animated Divider + #23/#25/#26 Atmospheric Mesh
+   ========================================================================== */
+
+.savora-accordion {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.savora-accordion[open] {
+  border-color: rgba(249, 115, 22, 0.45);
+  box-shadow: var(--shadow-card-rest);
+}
+
+.savora-accordion summary {
+  list-style: none;
+}
+
+.savora-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.savora-accordion-chevron {
+  transition: transform 220ms var(--ease-out-expo);
+}
+
+.savora-accordion[open] .savora-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.savora-divider-shimmer {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  overflow: hidden;
+  background-color: rgba(17, 24, 39, 0.1);
+}
+
+.dark .savora-divider-shimmer {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.savora-divider-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.65), rgba(214, 167, 86, 0.65), transparent);
+  animation: savoraDividerSweep 4.2s ease-in-out infinite;
+}
+
+.savora-hero-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: #fff7ed;
+  background-image:
+    radial-gradient(58% 68% at 90% 10%, rgba(249, 115, 22, 0.12) 0%, rgba(249, 115, 22, 0) 70%),
+    radial-gradient(45% 55% at 8% 88%, rgba(214, 167, 86, 0.12) 0%, rgba(214, 167, 86, 0) 70%),
+    linear-gradient(to right, rgba(17, 24, 39, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.dark .savora-hero-surface {
+  background-color: #0d1117;
+  background-image:
+    radial-gradient(60% 70% at 86% 12%, rgba(249, 115, 22, 0.16) 0%, rgba(249, 115, 22, 0) 70%),
+    radial-gradient(45% 55% at 10% 88%, rgba(214, 167, 86, 0.12) 0%, rgba(214, 167, 86, 0) 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.savora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(48px);
+  animation: savoraOrbFloat 9.5s ease-in-out infinite;
+}
+
+.savora-orb-warm {
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.22) 0%, rgba(249, 115, 22, 0) 72%);
+}
+
+.savora-orb-slate {
+  background: radial-gradient(circle, rgba(214, 167, 86, 0.16) 0%, rgba(214, 167, 86, 0) 72%);
+  animation-delay: -4.5s;
+}
+
+.savora-dark-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: #111622;
+  background-image:
+    radial-gradient(55% 85% at 15% 0%, rgba(249, 115, 22, 0.18) 0%, rgba(249, 115, 22, 0) 70%),
+    radial-gradient(45% 65% at 90% 100%, rgba(214, 167, 86, 0.1) 0%, rgba(214, 167, 86, 0) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.savora-aurora-ribbon {
+  position: absolute;
+  inset: -30% -10% auto -10%;
+  height: 190px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 50% at 35% 50%,
+    rgba(249, 115, 22, 0.16),
+    rgba(214, 167, 86, 0.08) 50%,
+    transparent 75%
+  );
+  filter: blur(28px);
+  animation: savoraAuroraShift 11s ease-in-out infinite;
+}
+
+.savora-fallback-pattern {
+  background-color: #f3f4f6;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(249, 115, 22, 0.1) 0%, transparent 55%),
+    linear-gradient(135deg, rgba(17, 24, 39, 0.03) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(17, 24, 39, 0.03) 25%, transparent 25%);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+.dark .savora-fallback-pattern {
+  background-color: #171e2b;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(249, 115, 22, 0.14) 0%, transparent 55%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .savora-shimmer::after,
+  .savora-divider-shimmer::after,
+  .savora-orb,
+  .savora-aurora-ribbon,
+  .savora-gradient-text,
+  .savora-dual-ring::before,
+  .savora-dual-ring::after,
+  .savora-bouncing-dots span,
+  .savora-progress-striped,
+  .qb-conic-border,
+  .qb-btn-neon-pulse,
+  .qb-float-card {
+    animation: none;
+  }
+
+  .qb-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .savora-card-hover:hover,
+  .qb-tilt-card:hover,
+  .savora-btn-tactile:hover:not(:disabled),
+  .savora-btn-tactile:active:not(:disabled),
+  .group:hover .savora-image-zoom,
+  .group:hover .savora-icon-bounce {
+    transform: none;
   }
 
   *,
